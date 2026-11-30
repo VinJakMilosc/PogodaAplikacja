@@ -1,6 +1,8 @@
-﻿using System.Net.Http;
+﻿using System.Diagnostics;
+using System.Globalization;
+using System.Net.Http;
+using System.Reflection;
 using System.Text;
-using System.Text.Json.Serialization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -11,7 +13,6 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
-using System.Windows.Controls;
 
 namespace PogodaAplikacja
 {
@@ -68,10 +69,15 @@ namespace PogodaAplikacja
 
         private async Task LoadWeatherAsync(string url, Button clickedButton, int i)
         {
-
+            Stopwatch stopwatch = new Stopwatch();
             StatusPobierania.Text = "Pobieranie danych...";
             clickedButton.IsEnabled = false;
             string json = await _httpClient.GetStringAsync(url);
+            PogodaText.Text = json;
+            long milisekudny = stopwatch.ElapsedMilliseconds;
+            double sekundy = milisekudny / 1000.0;
+            StatusPobierania.Text = $"Pobrano o {DateTime.Now:HH:mm:ss} w {sekundy} ms";
+            clickedButton.IsEnabled = true;
         }
     }
     
