@@ -79,6 +79,23 @@ namespace PogodaAplikacja
             StatusPobierania.Text = $"Pobrano o {DateTime.Now:HH:mm:ss} w {sekundy} ms";
             clickedButton.IsEnabled = true;
         }
+
+        private void Temperatura(object sender, RoutedEventArgs e)
+        {
+            int temperyratura = 0;
+
+            if (temperyratura < 0)
+            {
+                Console.BackgroundColor = ConsoleColor.Cyan;
+            }
+            else if (temperyratura >= 0 && temperyratura < 25)
+            {
+                Console.BackgroundColor = ConsoleColor.Green;
+            }
+            else if (temperyratura > 25)
+            {
+                Console.BackgroundColor = ConsoleColor.Red;
+            }
+        }
     }
-    
   }
