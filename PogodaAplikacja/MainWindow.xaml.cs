@@ -28,9 +28,9 @@ namespace PogodaAplikacja
 
         private readonly HttpClient _httpClient = new HttpClient();
 
-        private readonly string WarszawaUrl = "https://api.open-meteo.com/v1/forecast?latitude=52.2298&longitude=21.0118&current=temperature_2m,relative_humidity_2m";
-
-        private readonly string GdanskUrl = "https://api.open-meteo.com/v1/forecast?latitude=54.3523&longitude=18.6491&current=temperature_2m,relative_humidity_2m";
+        private readonly string WarszawaUrl = "https://api.open-meteo.com/v1/forecast?latitude=52.2298&longitude=21.0118&hourly=temperature_2m,weather_code,wind_speed_10m";
+   
+        private readonly string GdanskUrl = "https://api.open-meteo.com/v1/forecast?latitude=54.3523&longitude=18.6491&hourly=temperature_2m,wind_speed_10m,weather_code";
         public MainWindow()
         {
             InitializeComponent();
